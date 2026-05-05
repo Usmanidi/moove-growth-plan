@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moove — 6-Month Growth Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1A56DB;
+    --blue-light: #4F8EF7;
+    --blue-glow: rgba(26,86,219,0.15);
+    --gold: #F5A623;
+    --green: #10B981;
+    --red: #EF4444;
+    --dark: #0A0F1E;
+    --dark2: #0F1628;
+    --dark3: #151D35;
+    --card: #111827;
+    --card2: #1A2438;
+    --text: #E8EDF7;
+    --muted: #6B7A99;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Grid noise texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(26,86,219,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 90% 80%, rgba(79,142,247,0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ── HEADER ── */
+  header {
+    padding: 60px 24px 40px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(26,86,219,0.15);
+    border: 1px solid rgba(26,86,219,0.35);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--blue-light);
+    box-shadow: 0 0 8px var(--blue-light);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  h1 span { color: var(--blue-light); }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 520px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 40px 0;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  }
+
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-value.gold { color: var(--gold); }
+  .stat-value.green { color: var(--green); }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 48px 0 20px;
+  }
+
+  .section-label .num {
+    width: 32px; height: 32px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .section-label h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .section-label .tag {
+    margin-left: auto;
+    background: rgba(245,166,35,0.12);
+    border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 100px;
+    padding: 3px 12px;
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ── MONTH CARDS ── */
+  .month-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .month-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .month-card:hover {
+    border-color: rgba(26,86,219,0.35);
+    transform: translateY(-2px);
+  }
+
+  .month-card.highlight {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(26,86,219,0.12), var(--card));
+    border-color: rgba(26,86,219,0.25);
+  }
+
+  .month-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .month-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .month-earn {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--green);
+  }
+
+  .month-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  ul.tasks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  ul.tasks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #A8B3CC;
+    line-height: 1.45;
+  }
+
+  ul.tasks li::before {
+    content: '→';
+    color: var(--blue-light);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── INCOME TABLE ── */
+  .income-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 32px;
+  }
+
+  .income-table th {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  .income-table td {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 13px 16px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  .income-table tr:hover td { background: var(--card2); }
+
+  .income-table td.amount {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .income-table td.source { color: #fff; font-weight: 500; }
+
+  .total-row td {
+    background: rgba(26,86,219,0.12) !important;
+    border-color: rgba(26,86,219,0.25) !important;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  .total-row td.amount { color: var(--gold) !important; font-size: 18px; }
+
+  /* ── KPI BOARD ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 16px 0 32px;
+  }
+
+  .kpi-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .kpi-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .kpi-icon.blue { background: rgba(26,86,219,0.15); }
+  .kpi-icon.gold { background: rgba(245,166,35,0.12); }
+  .kpi-icon.green { background: rgba(16,185,129,0.12); }
+  .kpi-icon.pink { background: rgba(236,72,153,0.12); }
+
+  .kpi-text strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+
+  .kpi-text span {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* ── RULE CARDS ── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 16px 0 32px;
+  }
+
+  .rule-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 18px;
+  }
+
+  .rule-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: rgba(26,86,219,0.3);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .rule-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .rule-text {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── TIMELINE BAR ── */
+  .timeline {
+    display: flex;
+    gap: 0;
+    margin: 16px 0 32px;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 56px;
+  }
+
+  .tl-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    font-size: 10px;
+    text-align: center;
+    transition: flex 0.3s;
+    cursor: default;
+  }
+
+  .tl-seg:hover { flex: 1.5; }
+  .tl-seg span { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 11px; }
+  .tl-seg small { opacity: 0.8; font-size: 9.5px; }
+
+  .tl-1 { background: #1A3A6B; }
+  .tl-2 { background: #1A4A8B; }
+  .tl-3 { background: #1A56DB; }
+  .tl-4 { background: #2563EB; }
+  .tl-5 { background: #3B82F6; }
+  .tl-6 { background: var(--gold); color: #0A0F1E; }
+
+  /* ── ALERT BOX ── */
+  .alert {
+    background: rgba(245,166,35,0.08);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 16px 0 32px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .alert-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .alert-text {
+    font-size: 14px;
+    color: #D4AA60;
+    line-height: 1.6;
+  }
+
+  .alert-text strong { color: var(--gold); display: block; margin-bottom: 4px; font-family: 'Syne', sans-serif; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 48px 24px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    margin: 0 auto 20px;
+  }
+
+  .footer-text {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: 1fr; }
+    .month-card.highlight { grid-column: span 1; }
+    .kpi-grid { grid-template-columns: 1fr; }
+    .rules-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Moove Nigeria · Head of Event Ambassadors</div>
+  <h1>6-Month <span>Domination</span> Plan</h1>
+  <p class="subtitle">Your structured roadmap to secure your position, scale the campus program, and earn $10,000+ in 6 months.</p>
+</header>
+
+<div class="wrap">
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-value gold">$10K+</div>
+      <div class="stat-label">Target Earnings</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">6 mo.</div>
+      <div class="stat-label">Timeline</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value green">3→10</div>
+      <div class="stat-label">Events Scale-Up</div>
+    </div>
+  </div>
+
+  <!-- TIMELINE BAR -->
+  <div class="section-label">
+    <div class="num">→</div>
+    <h2>6-Month Overview</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-seg tl-1"><span>M1</span><small>Prove It</small></div>
+    <div class="tl-seg tl-2"><span>M2</span><small>Grow It</small></div>
+    <div class="tl-seg tl-3"><span>M3</span><small>Scale It</small></div>
+    <div class="tl-seg tl-4"><span>M4</span><small>Lock In</small></div>
+    <div class="tl-seg tl-5"><span>M5</span><small>Expand</small></div>
+    <div class="tl-seg tl-6"><span>M6</span><small>Cash Out</small></div>
+  </div>
+
+  <!-- MONTH BY MONTH -->
+  <div class="section-label">
+    <div class="num">01</div>
+    <h2>Month-by-Month Execution Plan</h2>
+    <span class="tag">Pilot → Full Scale</span>
+  </div>
+
+  <div class="month-grid">
+
+    <div class="month-card">
+      <div class="month-head">
+        <span class="month-tag">Month 1 · Prove It</span>
+        <span class="month-earn">~$500</span>
+      </div>
+      <div class="month-title">Execute the 3-Event Pilot Perfectly</div>
+      <ul class="tasks">
+        <li>Pick best 3 campuses (UNILAG, UI, FUTA recommended)</li>
+        <li>Recruit & onboard 3 top ambassadors</li>
+        <li>Run 3 events, hit 100+ attendees each</li>
+        <li>Document everything — photos, sign-ins, testimonials</li>
+        <li>Submit clean post-event reports to Moove team</li>
+        <li>Get Discord community active with biweekly calls</li>
+        <li>Hit 150 verified sign-ups via referral code</li>
+      </ul>
+    </div>
+
+    <div class="month-card">
+      <div class="month-head">
+        <span class="month-tag">Month 2 · Grow It</span>
+        <span class="month-earn">~$800</span>
+      </div>
+      <div class="month-title">Show Results, Push for Expansion</div>
+      <ul class="tasks">
+        <li>Present Month 1 report to Moove team with data</li>
+        <li>Propose scaling from 3 → 6 campuses</li>
+        <li>Negotiate higher ambassador stipend based on results</li>
+        <li>Build referral leaderboard & share on X/Telegram</li>
+        <li>Grow Discord engagement — introduce points system</li>
+        <li>Start building Moove Nigeria brand awareness content</li>
+      </ul>
+    </div>
+
+    <div class="month-card">
+      <div class="month-head">
+        <span class="month-tag">Month 3 · Scale It</span>
+        <span class="month-earn">~$1,500</span>
+      </div>
+      <div class="month-title">Unlock Full 10-Campus Program</div>
+      <ul class="tasks">
+        <li>Pitch full 10-campus KPI proposal to team</li>
+        <li>Recruit 7 more campus ambassadors</li>
+        <li>Run 6–10 events this month</li>
+        <li>Introduce ambassador incentive/reward tiers</li>
+        <li>Establish yourself as the face of Moove in Nigeria</li>
+        <li>Hit 500+ new verified users in one month</li>
+      </ul>
+    </div>
+
+    <div class="month-card">
+      <div class="month-head">
+        <span class="month-tag">Month 4 · Lock In</span>
+        <span class="month-earn">~$2,000</span>
+      </div>
+      <div class="month-title">Secure Your Role + Build Side Income</div>
+      <ul class="tasks">
+        <li>Request formal Head of Ambassador contract/agreement</li>
+        <li>Negotiate performance-based bonus structure with team</li>
+        <li>Launch ambassador recruitment content on X & LinkedIn</li>
+        <li>Build a waitlist of campuses wanting Moove events</li>
+        <li>Start monetizing via referral bonus stacking</li>
+        <li>Begin Web3 consulting for smaller campus Web3 clubs</li>
+      </ul>
+    </div>
+
+    <div class="month-card">
+      <div class="month-head">
+        <span class="month-tag">Month 5 · Expand</span>
+        <span class="month-earn">~$2,500</span>
+      </div>
+      <div class="month-title">Go Beyond Nigeria — Pan-African Push</div>
+      <ul class="tasks">
+        <li>Propose expanding to Ghana, Kenya or Cameroon</li>
+        <li>Position yourself as Africa lead, not just Nigeria</li>
+        <li>Pitch Moove on a dedicated Nigeria/Africa budget line</li>
+        <li>Host a large-scale "Moove Nigeria Summit" event</li>
+        <li>Partner with Web3 Nigeria orgs (CryptoTVPlus, etc.)</li>
+        <li>Leverage referral commissions from growing user base</li>
+      </ul>
+    </div>
+
+    <div class="month-card highlight">
+      <div class="month-head">
+        <span class="month-tag">Month 6 · Cash Out 🏆</span>
+        <span class="month-earn">~$3,000+</span>
+      </div>
+      <div class="month-title">Full Income Stack + Position Solidified</div>
+      <ul class="tasks">
+        <li>Complete 6-month impact report — total users, events, reach</li>
+        <li>Present to Moove core team with data-backed renewal pitch</li>
+        <li>Negotiate salary/retainer upgrade for next 6 months</li>
+        <li>Stack all income streams simultaneously (see income table below)</li>
+        <li>Lock in long-term contract as Head of Ambassador, Africa</li>
+        <li>Publish your story publicly — builds your personal brand in Web3</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- INCOME BREAKDOWN -->
+  <div class="section-label">
+    <div class="num">02</div>
+    <h2>How You Hit $10,000</h2>
+    <span class="tag">Income Stack</span>
+  </div>
+
+  <table class="income-table">
+    <thead>
+      <tr>
+        <th>Income Stream</th>
+        <th>How</th>
+        <th>Monthly Est.</th>
+        <th>6-Month Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="source">Ambassador Stipend</td>
+        <td>Paid by Moove for running the program</td>
+        <td class="amount">$500–800</td>
+        <td class="amount">$3,000–4,800</td>
+      </tr>
+      <tr>
+        <td class="source">Referral Commissions</td>
+        <td>Your referral code (usmanidi) + ambassador referral overflow</td>
+        <td class="amount">$200–400</td>
+        <td class="amount">$1,200–2,400</td>
+      </tr>
+      <tr>
+        <td class="source">Performance Bonuses</td>
+        <td>Hitting KPI targets (users, events, retention)</td>
+        <td class="amount">$100–300</td>
+        <td class="amount">$600–1,800</td>
+      </tr>
+      <tr>
+        <td class="source">Event Management Fee</td>
+        <td>Negotiate a % of event budget as your coordination fee</td>
+        <td class="amount">$150–250</td>
+        <td class="amount">$900–1,500</td>
+      </tr>
+      <tr>
+        <td class="source">Web3 Consulting / Content</td>
+        <td>Advise campus clubs, create sponsored content</td>
+        <td class="amount">$100–200</td>
+        <td class="amount">$600–1,200</td>
+      </tr>
+      <tr class="total-row">
+        <td class="source">🏆 TOTAL</td>
+        <td>All streams combined</td>
+        <td class="amount">$1,050–1,950</td>
+        <td class="amount">$6,300–11,700</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert">
+    <span class="alert-icon">⚡</span>
+    <div class="alert-text">
+      <strong>Key Unlock: Negotiate your stipend upfront.</strong>
+      Most ambassadors earn $0 because they never ask. You need to have a direct conversation with Moove team about your compensation structure by Month 2 at the latest. Use your Month 1 results as leverage. The stronger your pilot, the stronger your negotiating position.
+    </div>
+  </div>
+
+  <!-- KPIs TO TRACK -->
+  <div class="section-label">
+    <div class="num">03</div>
+    <h2>KPIs That Keep You Irreplaceable</h2>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-item">
+      <div class="kpi-icon blue">🎯</div>
+      <div class="kpi-text">
+        <strong>500+ Verified Users/Month (by M3)</strong>
+        <span>10 ambassadors × 50 sign-ups. Track weekly with referral links. This is your #1 job security metric.</span>
+      </div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-icon gold">📅</div>
+      <div class="kpi-text">
+        <strong>10 Events/Month (by M3)</strong>
+        <span>One per campus, minimum 100 attendees. Never miss a month. Consistency is your credibility.</span>
+      </div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-icon green">💬</div>
+      <div class="kpi-text">
+        <strong>40% Discord Retention Rate</strong>
+        <span>40% of event attendees join Discord within 7 days. This shows Moove your community is real, not just numbers.</span>
+      </div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-icon pink">🔥</div>
+      <div class="kpi-text">
+        <strong>30% Active Ecosystem Users</strong>
+        <span>30% of onboarded users stay active in the points system monthly. Retention = your biggest flex to the team.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES TO STAY SECURE -->
+  <div class="section-label">
+    <div class="num">04</div>
+    <h2>6 Rules to Stay Untouchable</h2>
+  </div>
+
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-num">01</div>
+      <div class="rule-title">Report Every Week</div>
+      <div class="rule-text">Don't wait to be asked. Send weekly updates to Moove team proactively. Visibility = job security.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">02</div>
+      <div class="rule-title">Own the Story</div>
+      <div class="rule-text">Post about every event on X and Telegram. Make yourself the face of Moove Nigeria publicly.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">03</div>
+      <div class="rule-title">Protect Your Network</div>
+      <div class="rule-text">Your ambassador relationships are your asset. Keep them loyal with recognition and fair compensation.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">04</div>
+      <div class="rule-title">Always Over-Deliver</div>
+      <div class="rule-text">Set expectations low, exceed them high. If they approve 3 events, bring back results for 4.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">05</div>
+      <div class="rule-title">Learn the Product</div>
+      <div class="rule-text">Know Moove.xyz deeply — wallets, swaps, handles, rewards. You can't sell what you don't understand.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">06</div>
+      <div class="rule-title">Build in Public</div>
+      <div class="rule-text">Your personal brand = your insurance. If you're visible in Web3 Nigeria, Moove can't afford to lose you.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FINAL NOTE -->
+  <div class="alert" style="background:rgba(16,185,129,0.06); border-color:rgba(16,185,129,0.2);">
+    <span class="alert-icon">🚀</span>
+    <div class="alert-text" style="color: #6EE7B7;">
+      <strong style="color: var(--green);">The honest truth about hitting $10K.</strong>
+      The $10K is achievable — but only if you negotiate. The referrals and bonuses alone won't get you there. Your biggest lever is turning this from a "volunteer ambassador role" into a paid leadership position by Month 2–3. Use every event result, every sign-up number, and every Discord metric as ammunition. Moove is early-stage and scaling — that means they need you more than you think. Act accordingly.
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-line"></div>
+  <p class="footer-text">Moove Nigeria · Head of Event Ambassadors · 6-Month Growth Plan · 2026</p>
+</footer>
+
+</body>
+</html>
